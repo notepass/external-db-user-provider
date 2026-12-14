@@ -7,3 +7,5 @@ spec:
   db_name: my_db_name # name of the DB to be created. Will also be used as the username
   secret_name: db-user-test1-secret # Secret to store the DB credentials into
   custom_db_name_prop: pgsql # Optional parameter: Will add a dbTypeCustom to the secret, see the information on the created secret for this to make more sense
+  custom_username_prop: dbUsername # Optional parameter: Will add a second username field named dbUsername to the secret. The dbUser field is always generated as well
+  custom_password_prop: dbPassword # Optional parameter: Will add a second password field named dbPassword to the secret. The dbPass field is always generated as well

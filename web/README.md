@@ -43,6 +43,8 @@ spec:
   db_name: my_db_name # name of the DB to be created. Will also be used as the username
   secret_name: db-user-test1-secret # Secret to store the DB credentials into
   custom_db_name_prop: pgsql # Optional parameter: Will add a dbTypeCustom to the secret, see the information on the created secret for this to make more sense
+  custom_username_prop: dbUsername # Optional parameter: Will add a second username field named dbUsername to the secret. The dbUser field is always generated as well
+  custom_password_prop: dbPassword # Optional parameter: Will add a second password field named dbPassword to the secret. The dbPass field is always generated as well
 ```
 
 This will create the following secret (Keys can currently not be renamed). The secret is created in the same namespace as the DbUserRequest.
@@ -54,4 +56,12 @@ dbSchema: public # Only generated for posgres, always public
 dbType: postgres # or mariadb
 dbTypeAlt: postgresql # or mysql
 dbTypeCustom: pgsql # Value from custom_db_name_prop in request. Field does not exist if not set in request
+dbUser: my_db_name
+dbUsername: my_db_name # Field name taken from custom_username_prop in request, contains the username. Field does not exist if not set in request
+dbPassword: <24 alphanumerical character random password> # Field name taken from custom_password_prop in request, contains the password. Field does not exist if not set in request
 ```
+
+The ``dbUser`` and ``dbPass`` fields are always generated, even when ``custom_username_prop``/``custom_password_prop`` are set.
+The values of ``custom_username_prop`` and ``custom_password_prop`` are used as secret field names, so they must be valid
+Kubernetes secret keys (letters, digits, ``-``, ``_`` and ``.``) and must not collide with one of the generated fields above.
+The value of ``custom_db_name_prop`` must not duplicate an existing type field: ``postgres``, ``postgresql``, ``mysql`` and ``mariadb`` are rejected.
