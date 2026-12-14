@@ -41,6 +41,10 @@ spec:
                   type: string
                 custom_db_name_prop:
                   type: string
+                custom_username_prop:
+                  type: string
+                custom_password_prop:
+                  type: string
                 postgres:
                   type: object
                   properties:

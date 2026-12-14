@@ -197,6 +197,12 @@ def create_secret_for_request(request, password):
     if spec.get('custom_db_name_prop'):
         values["dbTypeCustom"] = spec.get('custom_db_name_prop')
 
+    if spec.get('custom_username_prop'):
+        values[spec.get('custom_username_prop')] = values["dbUser"]
+
+    if spec.get('custom_password_prop'):
+        values[spec.get('custom_password_prop')] = values["dbPass"]
+
     create_secret(values, spec.get('secret_name'), metadata_obj.get('namespace'))
 
 def create_secret(values, name, namespace):
@@ -281,6 +287,17 @@ def validate_db_name(db_name):
     if not regex.match(r'^[a-z0-9_]+$', db_name):
         raise Exception("DB name is not valid. Allowed a-z0-9_")
 
+RESERVED_SECRET_KEYS = {
+    'dbDb', 'dbHost', 'dbPass', 'dbSchema', 'dbType', 'dbTypeAlt', 'dbTypeCustom', 'dbUser'
+}
+
+# Values for custom_db_name_prop which just duplicate the db_type/dbTypeAlt fields and are therefore rejected
+REJECTED_CUSTOM_DB_TYPE_VALUES = {'mariadb', 'mysql', 'postgres', 'postgresql'}
+
+def validate_secret_key_name(key_name):
+    if not regex.match(r'^[-._A-Za-z0-9]+$', key_name):
+        raise Exception("Secret key name is not valid. Allowed are a-z, A-Z, 0-9, '-', '_' and '.'")
+
 def validate_k8s_resource_name(resource_name):
     if not regex.match(r'^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$', resource_name):
         raise Exception(f"Invalid name for a resource: \"{resource_name}\": a lowercase RFC 1123 subdomain must consist of lower case alphanumeric characters, '-' or '.', and must start and end with an alphanumeric character (e.g. 'example.com', regex used for validation is '[a-z0-9[]([-a-z0-9[]*[a-z0-9[])?(\\\\.[a-z0-9[]([-a-z0-9[]*[a-z0-9[])?)*')")
@@ -324,6 +341,20 @@ def validate_user_request(request):
         validate_k8s_resource_name(secret_name)
     except Exception as e:
         raise Exception(f"Validation error: The secret_name value '{user_and_db_name}' is invalid: {e}")
+
+    for prop_name in ('custom_username_prop', 'custom_password_prop'):
+        prop_value = spec.get(prop_name)
+        if prop_value:
+            try:
+                validate_secret_key_name(prop_value)
+            except Exception as e:
+                raise Exception(f"Validation error: The {prop_name} value '{prop_value}' is invalid: {e}")
+            if prop_value in RESERVED_SECRET_KEYS:
+                raise Exception(f"Validation error: The {prop_name} value '{prop_value}' collides with the always generated secret key '{prop_value}'")
+
+    custom_db_type_alias = spec.get('custom_db_name_prop')
+    if custom_db_type_alias and custom_db_type_alias.lower() in REJECTED_CUSTOM_DB_TYPE_VALUES:
+        raise Exception(f"Validation error: The custom_db_name_prop value '{custom_db_type_alias}' duplicates the db_type or dbTypeAlt field. Please pick another alias.")
 
 shutdown_flag = False
 
