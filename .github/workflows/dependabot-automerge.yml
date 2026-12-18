@@ -10,7 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PR_URL: ${{ github.event.pull_request.html_url }}
     steps:
       - name: Dependabot metadata
@@ -19,9 +18,11 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      # Requires branch protection with required status checks on the target
-      # branch. Without branch protection, replace --auto with a direct merge:
-      #   gh pr merge --squash "$PR_URL"
+      # PUSH_TOKEN (personal access token) is required for the merge itself:
+      # merges performed with GITHUB_TOKEN do not trigger workflow runs on the
+      # resulting push to main, which silently disables release automation.
       - name: Enable auto-merge for Dependabot PRs
         if: steps.metadata.outputs.update-type != 'version-update:semver-major'
         run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          GH_TOKEN: ${{ secrets.PUSH_TOKEN }}
