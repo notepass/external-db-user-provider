@@ -1,0 +1,52 @@
+name: Auto patch release
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# Prevent two version bumps racing each other
+concurrency:
+  group: auto-patch-release
+
+jobs:
+  patch-release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Find Dependabot-merged commits touching docker/
+        id: check
+        run: |
+          before="${{ github.event.before }}"
+          case "$before" in
+            0000000000000000000000000000000000000000 | "") range="-1 ${{ github.sha }}";;
+            *) range="$before..${{ github.sha }}";;
+          esac
+          for sha in $(git rev-list $range); do
+            git diff-tree --no-commit-id --name-only -r "$sha" -- docker/ | grep -q . || continue
+            login=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/pulls" --jq '.[0].user.login' 2>/dev/null || echo "")
+            if [ "$login" = "dependabot[bot]" ]; then
+              echo "found=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+
+      - name: Bump patch version and create release
+        if: steps.check.outputs.found == 'true'
+        run: |
+          latest=$(git tag --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -1)
+          if [ -z "$latest" ]; then
+            echo "No previous semver tag found; starting at v0.0.1" >&2
+            next=v0.0.1
+          else
+            next=v${latest#v}
+            next=${next%.*}.$(( ${next##*.} + 1 ))
+          fi
+          echo "Creating release $next"
+          gh release create "$next" --target "${{ github.sha }}" --generate-notes

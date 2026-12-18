@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # Keep GitHub Actions (pinned by SHA in .github/workflows) up to date
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    cooldown:
+      # Only suggest versions published at least 5 days ago
+      # to limit exposure to supply chain attacks
+      default-days: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  # Keep the Dockerfile base image up to date
+  - package-ecosystem: "docker"
+    directory: "/docker"
+    schedule:
+      interval: "daily"
+    cooldown:
+      default-days: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
