@@ -112,7 +112,12 @@ def call_create_script(request, password):
     if result.returncode == 0:
         log.info(f"Successfully called {script_path} to create DB {db_name}.")
         log.debug(f"Output:\n====[STDOUT]====\n {result.stdout}\n====[STDERR]====\n{result.stderr}\n====[END]====")
-        return db_name
+        action = "created"
+        for line in result.stdout.splitlines():
+            if line.startswith("RESULT:"):
+                action = line.split("RESULT:", 1)[1].strip()
+                break
+        return db_name, action
     else:
         raise Exception(f"Script {script_path} returned with exit code {result.returncode}.\n====[STDOUT]====\n {result.stdout}\n====[STDERR]====\n{result.stderr}\n====[END]====")
 
@@ -262,9 +267,15 @@ def watch_user_requests():
                             update_request_status(db_user_request, "Fulfilled", msg)
                         else:
                             password = generate_simple_password()
-                            db_name_and_username = call_create_script(db_user_request, password)
+                            db_name_and_username, action = call_create_script(db_user_request, password)
                             create_secret_for_request(db_user_request, password)
-                            msg = f"DbUser for DB {db_name_and_username} with username {db_name_and_username} successfully created. Credentials stored in secret {db_user_request.get('spec', {}).get('secret_name')}."
+                            secret_name = db_user_request.get('spec', {}).get('secret_name')
+                            if action == "adopted-new-user":
+                                msg = f"Database {db_name_and_username} already existed. User {db_name_and_username} created and granted ownership. Credentials stored in secret {secret_name}."
+                            elif action == "adopted-existing-user":
+                                msg = f"Database and user {db_name_and_username} already existed. Password updated. Credentials stored in secret {secret_name}."
+                            else:
+                                msg = f"DbUser for DB {db_name_and_username} with username {db_name_and_username} successfully created. Credentials stored in secret {secret_name}."
                             log.info(msg)
                             update_request_status(db_user_request, "Fulfilled", msg)
 
