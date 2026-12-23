@@ -2,8 +2,19 @@ apiVersion: v1
 entries:
   db-user-provider:
   - apiVersion: v2
+    appVersion: 2.1.0
+    created: "2026-12-23T00:40:05.047606886Z"
+    description: A Helm chart containing all needed data structures to reqeust DB
+      users for different apps.
+    digest: a6426fc30728ec9dc674136331c04e926624e8646a7ad0dc411d4db649a9859c
+    name: db-user-provider
+    type: application
+    urls:
+    - https://notepass.github.io/external-db-user-provider/charts/db-user-provider-1.0.10.tgz
+    version: 1.0.10
+  - apiVersion: v2
     appVersion: 2.0.8
-    created: "2026-12-18T14:53:15.599873826Z"
+    created: "2026-12-23T00:40:05.05085792Z"
     description: A Helm chart containing all needed data structures to reqeust DB
       users for different apps.
     digest: 65c717bab9ce48c1a0142a4a81d985a2c0c943be4847042d353c29b8cb3ca87e
@@ -14,7 +25,7 @@ entries:
     version: 1.0.9
   - apiVersion: v2
     appVersion: 2.0.8
-    created: "2026-12-18T14:53:15.599631253Z"
+    created: "2026-12-23T00:40:05.050288204Z"
     description: A Helm chart containing all needed data structures to reqeust DB
       users for different apps.
     digest: 0c0e44f8a642891220a9d35a82f883301068a7f76d9efa43ed4b8c2a4892a8e0
@@ -25,7 +36,7 @@ entries:
     version: 1.0.8
   - apiVersion: v2
     appVersion: 2.0.7
-    created: "2026-12-18T14:53:15.599422954Z"
+    created: "2026-12-23T00:40:05.049720725Z"
     description: A Helm chart containing all needed data structures to reqeust DB
       users for different apps.
     digest: a5050aa650d77416bce376c65dec6eccfb38cb0a7d5e3869056169d87f3146f3
@@ -36,7 +47,7 @@ entries:
     version: 1.0.7
   - apiVersion: v2
     appVersion: 2.0.6
-    created: "2026-12-18T14:53:15.599225586Z"
+    created: "2026-12-23T00:40:05.048902133Z"
     description: A Helm chart containing all needed data structures to reqeust DB
       users for different apps.
     digest: 915e0088200251ef76ab8762518ac9bf1ed1806b4528ed01439b4c3f5d1c62ba
@@ -47,7 +58,7 @@ entries:
     version: 1.0.6
   - apiVersion: v2
     appVersion: 2.0.5
-    created: "2026-12-18T14:53:15.598996057Z"
+    created: "2026-12-23T00:40:05.048665932Z"
     description: A Helm chart containing all needed data structures to reqeust DB
       users for different apps.
     digest: 8a96ca614d03ff0000b0b193a50c8e799836436d58d199d9060453df68fabd10
@@ -58,7 +69,7 @@ entries:
     version: 1.0.5
   - apiVersion: v2
     appVersion: 2.0.2
-    created: "2026-12-18T14:53:15.598725352Z"
+    created: "2026-12-23T00:40:05.048419943Z"
     description: A Helm chart containing all needed data structures to reqeust DB
       users for different apps.
     digest: 1598f6b3833f9e2d53f5733a66897bdfec69d4cd15f4daac10e7e43a3454b79d
@@ -69,7 +80,7 @@ entries:
     version: 1.0.4
   - apiVersion: v2
     appVersion: 2.0.2
-    created: "2026-12-18T14:53:15.598446821Z"
+    created: "2026-12-23T00:40:05.048179966Z"
     description: A Helm chart containing all needed data structures to reqeust DB
       users for different apps.
     digest: d68d8851549f4b589d65c11c15861129f33e0be03be28ed360df2bfe4c9b15ca
@@ -80,7 +91,7 @@ entries:
     version: 1.0.3
   - apiVersion: v2
     appVersion: 2.0.1
-    created: "2026-12-18T14:53:15.59823701Z"
+    created: "2026-12-23T00:40:05.047880797Z"
     description: A Helm chart containing all needed data structures to reqeust DB
       users for different apps.
     digest: 5d48147165e7f947ebfe0a0cdf673f25126c9c25ffa34e206541f17c555ddce0
@@ -91,7 +102,7 @@ entries:
     version: 1.0.2
   - apiVersion: v2
     appVersion: 2.0.0
-    created: "2026-12-18T14:53:15.597993425Z"
+    created: "2026-12-23T00:40:05.047316625Z"
     description: A Helm chart containing all needed data structures to reqeust DB
       users for different apps.
     digest: 267c148c5a3d827fb3302002eaa703ab89587ffbddd684a28fe50c2dc58d94d1
@@ -102,7 +113,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-18T14:53:15.597592446Z"
+    created: "2026-12-23T00:40:05.047010153Z"
     description: A Helm chart containing all needed data structures to reqeust DB
       users for different apps.
     digest: 1dc107c373d643e64c8de14dfd91110ff8b0b4806d785f1606eb496686f3bfa7
@@ -111,4 +122,4 @@ entries:
     urls:
     - https://notepass.github.io/external-db-user-provider/charts/db-user-provider-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-18T14:53:15.597191127Z"
+generated: "2026-12-23T00:40:05.046580792Z"
