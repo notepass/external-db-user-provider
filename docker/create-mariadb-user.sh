@@ -20,7 +20,7 @@ GRANT ALL PRIVILEGES ON $DB_NAME.* TO '$DB_USER'@'%';
 FLUSH PRIVILEGES;
 EOF
 else
-  USER_EXISTS=$(mysql -u "$MARIADB_ADMIN_USER_USERNAME" -N -B -e "SELECT User FROM mysql.user WHERE User='$DB_USER';")
+  USER_EXISTS=$(mysql -u "$MARIADB_ADMIN_USER_USERNAME" -N -B -e "SELECT User FROM mysql.user WHERE User='$DB_USER' AND Host='%';")
   if [ -z "$USER_EXISTS" ]; then
     RESULT="adopted-new-user"
     mysql -u "$MARIADB_ADMIN_USER_USERNAME" <<EOF
